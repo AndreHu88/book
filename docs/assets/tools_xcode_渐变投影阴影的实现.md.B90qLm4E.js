@@ -1,0 +1,23 @@
+import{G as s,c as n,H as e,o as l}from"./chunks/framework.BQjMPO9S.js";const u=JSON.parse('{"title":"渐变投影阴影的实现","description":"","frontmatter":{},"headers":[{"level":2,"title":"渐变","slug":"渐变","link":"#渐变","children":[]},{"level":2,"title":"投影","slug":"投影","link":"#投影","children":[]}],"relativePath":"tools/xcode/渐变投影阴影的实现.md","filePath":"tools/xcode/渐变投影阴影的实现.md","lastUpdated":1786379077000}'),p={name:"tools/xcode/渐变投影阴影的实现.md"};function i(r,a,t,c,o,d){return l(),n("div",null,[...a[0]||(a[0]=[e(`<h1 id="渐变投影阴影的实现" tabindex="-1">渐变投影阴影的实现 <a class="header-anchor" href="#渐变投影阴影的实现" aria-label="Permalink to &quot;渐变投影阴影的实现&quot;">​</a></h1><h2 id="渐变" tabindex="-1">渐变 <a class="header-anchor" href="#渐变" aria-label="Permalink to &quot;渐变&quot;">​</a></h2><blockquote><p>渐变层在其背景色上绘制颜色渐变，即是填充层的形状（包括圆角），通俗的来说就是根据shape形状来绘制渐变色</p></blockquote><div class="language- vp-adaptive-theme line-numbers-mode"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>CAgradientLayerLayer *gradientLayer = [CAgradientLayerLayer layer];</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>/// startPoint与endPoint分别为渐变的起始方向与结束方向，它是以矩形的四个角为基础的，（0，0）为左上角、（1，0）为右上角、（0，1）为左下角、（1，1）为右下角，默认是值是（0.5，0）和（0.5，1）</span></span>
+<span class="line"><span>gradientLayer.startPoint = CGPointMake(0, 0);</span></span>
+<span class="line"><span>gradientLayer.endPoint = CGPointMake(1, 0);</span></span>
+<span class="line"><span>gradientLayer.frame = CGRectMake(0, 0, 100, 100);</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>/// 渐变点</span></span>
+<span class="line"><span>gradientLayerLayer.locations = @[@(0.7), @(1.0)];  </span></span>
+<span class="line"><span> </span></span>
+<span class="line"><span>/// 颜色渐变数组</span></span>
+<span class="line"><span>gradientLayer.colors = @[];</span></span>
+<span class="line"><span>[view.layer insertSublayer:gradientLayer atIndex:0];</span></span></code></pre><div class="line-numbers-wrapper" aria-hidden="true"><span class="line-number">1</span><br><span class="line-number">2</span><br><span class="line-number">3</span><br><span class="line-number">4</span><br><span class="line-number">5</span><br><span class="line-number">6</span><br><span class="line-number">7</span><br><span class="line-number">8</span><br><span class="line-number">9</span><br><span class="line-number">10</span><br><span class="line-number">11</span><br><span class="line-number">12</span><br><span class="line-number">13</span><br></div></div><h2 id="投影" tabindex="-1">投影 <a class="header-anchor" href="#投影" aria-label="Permalink to &quot;投影&quot;">​</a></h2><blockquote><p>在 iOS 里实现阴影的方式是使用 UIView 的 layer 属性。</p></blockquote><p>layer 里与阴影有关的设置是以下几个属性：</p><ul><li>shadowPath</li><li>shadowColor</li><li>shadowOpacity</li><li>shadowOffset</li><li>shadowRadius</li></ul><p>与 Sketch 里阴影参数的对应关系是：</p><ul><li>shadowPath ~&gt; 阴影的范围</li><li>shadowColor ~&gt; 阴影的颜色</li><li>shadowOpacity ~&gt; 阴影的透明度</li><li>shadowOffset ~&gt; X 和 Y</li><li>shadowRadius ~&gt; 阴影的模糊</li></ul><div class="language- vp-adaptive-theme line-numbers-mode"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>///阴影的颜色</span></span>
+<span class="line"><span>view.layer.shadowColor = [UIColor blackColor].CGColor;</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>///阴影的透明度</span></span>
+<span class="line"><span>view.layer.shadowOpacity = 0.4f;</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>///阴影的圆角</span></span>
+<span class="line"><span>view.layer.shadowRadius = 4.0f;</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>///阴影偏移量</span></span>
+<span class="line"><span>view.layer.shadowOffset = CGSizeMake(0,0);//Defaults to (0, -3). Animatable.</span></span></code></pre><div class="line-numbers-wrapper" aria-hidden="true"><span class="line-number">1</span><br><span class="line-number">2</span><br><span class="line-number">3</span><br><span class="line-number">4</span><br><span class="line-number">5</span><br><span class="line-number">6</span><br><span class="line-number">7</span><br><span class="line-number">8</span><br><span class="line-number">9</span><br><span class="line-number">10</span><br><span class="line-number">11</span><br></div></div>`,11)])])}const h=s(p,[["render",i]]);export{u as __pageData,h as default};
